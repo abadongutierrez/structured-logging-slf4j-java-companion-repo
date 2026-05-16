@@ -5,9 +5,10 @@ Code examples from the tutorial **Structured Logging with SLF4J and Java**.
 ## Prerequisites
 
 - Java 21+
-- Maven 3.8+
 - `jq` (for verification)
 - Docker (for containerized verification)
+
+> Maven is not required locally — the Maven wrapper (`./mvnw`) downloads it automatically on first use.
 
 ## Quick Start
 
@@ -25,14 +26,16 @@ docker run --rm structured-logging-demo
 
 | File | Tutorial Section |
 |---|---|
-| `Main.java` | Section 3 — basic JSON output |
-| `OrderService.java` | Section 4 — MDC context |
-| `RequestHandler.java` | Section 5 — correlation IDs |
-| `ThreadPoolDemo.java` | Section 6 — platform thread MDC propagation |
-| `VirtualThreadDemo.java` | Section 6 — virtual thread MDC propagation |
-| `ReactorDemo.java` | Section 7 — Project Reactor MDC via contextWrite |
-| `RxJavaDemo.java` | Section 7 — RxJava MDC via setScheduleHandler |
+| `Step3JsonOutputMain.java` | Section 3 — basic JSON output |
+| `Step4MdcContextMain.java` | Section 4 — MDC context |
+| `Step5CorrelationIdMain.java` | Section 5 — correlation IDs |
+| `Step6MultiThreadedMdcMain.java` | Section 6 — platform thread and virtual thread MDC propagation |
+| `Step7ReactiveMdcMain.java` | Section 7 — Project Reactor and RxJava MDC propagation |
+| `Step8OtelMain.java` | Section 8 — OpenTelemetry span context |
+
+Supporting classes: `OrderService.java`, `RequestHandler.java`, `ThreadPoolDemo.java`, `VirtualThreadDemo.java`, `ReactorDemo.java`, `RxJavaDemo.java`, `OtelOrderService.java`, `Mdc.java`.
 
 ## License
 
 MIT
+# structured-logging-slf4j-java-companion-repo
