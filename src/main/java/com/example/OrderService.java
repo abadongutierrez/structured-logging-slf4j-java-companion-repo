@@ -1,21 +1,22 @@
 package com.example;
 
+import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.slf4j.MDC;
 
+/**
+ * Demonstrates MDC context attachment using the Mdc utility class.
+ * Tutorial section 4: Adding Context with MDC — Step 2 (final form).
+ */
 public class OrderService {
     private static final Logger log = LoggerFactory.getLogger(OrderService.class);
 
     public void placeOrder(String orderId, String userId, double amount) {
-        MDC.put("orderId", orderId);
-        MDC.put("userId", userId);
-        try {
+        try (var ctx = Mdc.with(Map.of("orderId", orderId, "userId", userId))) {
             log.info("Order placed: amount={}", amount);
             log.info("Order confirmed");
-        } finally {
-            MDC.remove("orderId");
-            MDC.remove("userId");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 }

@@ -12,17 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          cache: maven
+      - name: Build Docker image
+        run: docker build -t tutorial-verify:ci .
 
-      - name: Install jq
-        run: sudo apt-get install -y jq
+      - name: Run verification script
+        run: docker run --rm tutorial-verify:ci
 
-      - name: Build and verify
-        run: |
-          chmod +x scripts/verify.sh
-          ./scripts/verify.sh
+      - name: Clean up image
+        if: always()
+        run: docker rmi tutorial-verify:ci || true
