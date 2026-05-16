@@ -1,4 +1,4 @@
-package com.example;
+package com.jabaddon.structuredlogging;
 
 import org.slf4j.MDC;
 import java.util.LinkedHashMap;

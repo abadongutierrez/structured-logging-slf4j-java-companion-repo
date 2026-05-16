@@ -1,10 +1,13 @@
-FROM maven:3.9-eclipse-temurin-21 AS builder
+FROM eclipse-temurin:21-jdk-jammy AS builder
 WORKDIR /app
+COPY .mvn .mvn
+COPY mvnw .
+RUN chmod +x mvnw
 COPY pom.xml .
 # Cache dependency layer — re-runs only when pom.xml changes
-RUN mvn dependency:resolve --no-transfer-progress -q 2>/dev/null || true
+RUN ./mvnw dependency:resolve --no-transfer-progress -q 2>/dev/null || true
 COPY src ./src
-RUN mvn package -q -DskipTests --no-transfer-progress
+RUN ./mvnw package -q -DskipTests --no-transfer-progress
 
 FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app

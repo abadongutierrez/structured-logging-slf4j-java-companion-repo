@@ -50,6 +50,20 @@
             <artifactId>rxjava</artifactId>
             <version>3.1.10</version>
         </dependency>
+
+        <!-- OpenTelemetry — API facade for creating spans -->
+        <dependency>
+            <groupId>io.opentelemetry</groupId>
+            <artifactId>opentelemetry-api</artifactId>
+            <version>1.44.0</version>
+        </dependency>
+
+        <!-- OpenTelemetry SDK — in-process implementation (no exporter needed for this demo) -->
+        <dependency>
+            <groupId>io.opentelemetry</groupId>
+            <artifactId>opentelemetry-sdk</artifactId>
+            <version>1.44.0</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -67,7 +81,7 @@
                         <configuration>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>com.example.Main</mainClass>
+                                    <mainClass>com.jabaddon.structuredlogging.Step3JsonOutputMain</mainClass>
                                 </transformer>
                                 <!-- Merge META-INF/services for SLF4J provider discovery -->
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>

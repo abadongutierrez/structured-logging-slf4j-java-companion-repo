@@ -1,4 +1,4 @@
-package com.example;
+package com.jabaddon.structuredlogging;
 
 import java.util.Map;
 import java.util.UUID;

@@ -1,4 +1,4 @@
-package com.example;
+package com.jabaddon.structuredlogging;
 
 import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.plugins.RxJavaPlugins;
